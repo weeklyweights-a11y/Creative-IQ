@@ -55,7 +55,7 @@ export function BrandProvider({ children }: { children: ReactNode }): React.Reac
     enabled: isAuthenticated,
   });
 
-  const brands = data?.items ?? [];
+  const brands = useMemo(() => data?.items ?? [], [data]);
 
   useEffect(() => {
     if (authLoading) return;
