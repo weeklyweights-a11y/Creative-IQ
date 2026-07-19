@@ -42,7 +42,7 @@ export function BriefDetailPage(): React.ReactElement {
         : 4000,
   });
 
-  const variants = q.data?.result?.variants ?? [];
+  const variants = useMemo(() => q.data?.result?.variants ?? [], [q.data]);
   const labels = useMemo(
     () =>
       variants.map((v, i) => String(v.display_label ?? v.name ?? `Variant ${i + 1}`)),
